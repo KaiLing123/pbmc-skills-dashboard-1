@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBMC Skills Explorer</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e3e8f0;--blue:#2855d9;--teal:#087f70;--purple:#6941c6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 56px}.hero{background:linear-gradient(120deg,#14264b,#2855d9);color:#fff;border-radius:20px;padding:28px}.eyebrow{font-size:12px;letter-spacing:.12em;opacity:.8}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:8px 0}.hero p{max-width:800px;color:#e4eaff;margin:8px 0}.pill{display:inline-block;border:1px solid #ffffff80;border-radius:999px;padding:4px 10px;font-size:12px;margin-top:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.toolbar input{flex:1;min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}.card h2{margin:0 0 5px;font-size:19px}.muted{color:var(--muted)}.tag{display:inline-block;background:#edf1ff;color:#344db5;border-radius:7px;padding:3px 8px;font-size:12px;margin:3px 3px 3px 0}.teal{background:#e8f6f3;color:#087f70}.purple{background:#f2edff;color:#6941c6}
+a{color:var(--blue);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}
+section{margin-top:24px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.sectionhead h2{margin:0;font-size:23px}.count{font-size:13px;color:var(--muted)}
+.skillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}.skill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.skill b{display:block;font-size:14px;overflow-wrap:anywhere}.skill p{margin:5px 0 0;color:var(--muted);font-size:13px}.source{font-size:11px;color:var(--teal);margin-top:7px;display:inline-block}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.num{background:#eaf0ff;color:var(--blue);font-weight:700;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;margin-bottom:7px}.step b{display:block}.step small{color:var(--muted)}
+.note{background:#fff8e8;border-left:4px solid #d69e2e;padding:14px 16px;border-radius:8px;margin-top:22px;color:#674b12}.foot{color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:720px){.grid,.skillgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main>
+<header class="hero">
+<div class="eyebrow">PBMC 1K v3 · SINGLE-CELL RNA-SEQ</div>
+<h1>AI Bioinformatics Skills Explorer</h1>
+<p>將 Matt Pocock 的工程技能與 BioTender 生物資訊技能整理成可瀏覽的目錄，並聚焦 PBMC 單細胞 RNA-seq 會用到的分析能力。</p>
+<div class="pill">目錄展示版｜不是 AI Agent 安裝狀態</div>
+</header>
+
+<div class="toolbar">
+<input id="search" placeholder="搜尋技能名稱或用途，例如 clustering、UMAP、TDD…" oninput="filterSkills()">
+<select id="group" onchange="filterSkills()"><option value="all">全部技能</option><option value="bio">BioTender 單細胞技能</option><option value="eng">Matt Pocock 工程技能</option></select>
+</div>
+
+<div class="grid">
+<article class="card">
+<h2>Matt Pocock · Engineering Skills</h2>
+<p class="muted">協助 AI Agent 以較有紀律的工程方法處理程式專案：釐清需求、規劃架構、實作、測試與檢查。</p>
+<span class="tag">需求釐清</span><span class="tag">TDD</span><span class="tag">除錯</span><span class="tag">架構</span><span class="tag">Code Review</span>
+<p><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">開啟 Matt Pocock 原始 Repository ↗</a></p>
+</article>
+<article class="card">
+<h2>BioTender · Awesome Bio Agent Skills</h2>
+<p class="muted">生物醫學 AI Agent 技能目錄。Repository README 顯示其收錄 1,700 多項技能，分成多個研究類別。</p>
+<span class="tag teal">Single-Cell Analysis</span><span class="tag teal">Transcriptomics</span><span class="tag teal">Genomics</span><span class="tag teal">Visualization</span>
+<p><a href="https://github.com/BioTender-max/awesome-bio-agent-skills" target="_blank" rel="noopener">開啟 BioTender 原始 Repository ↗</a></p>
+</article>
+</div>
+
+<section>
+<div class="sectionhead"><h2>BioTender｜PBMC 相關單細胞技能</h2><span class="count">以下列出與 PBMC scRNA-seq 最相關的代表性技能，不是全部 144 項</span></div>
+<div class="skillgrid" id="skills">
+<div class="skill" data-group="bio"><b>bio-single-cell-data-io</b><p>使用 Seurat 或 Scanpy 讀取、建立及匯出單細胞資料物件，包含 10x Genomics 資料。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-clustering</b><p>使用 Seurat（R）或 Scanpy（Python）進行降維、鄰近圖計算與細胞分群。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-markers-annotation</b><p>尋找 marker genes，依基因表現差異協助判定細胞群與細胞類型。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-cell-annotation</b><p>使用 CellTypist、scPred、SingleR、Azimuth 等參考式方法進行細胞類型註解。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-doublet-detection</b><p>偵測並排除單一液滴中捕獲多個細胞所形成的 doublets。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-batch-integration</b><p>使用 Harmony、scVI、Seurat anchors 或 fastMNN 整合不同樣本或批次。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-data-visualization-dimensionality-reduction-plots</b><p>產生並解讀 PCA、t-SNE、UMAP、PHATE 等高維資料視覺化圖。</p><span class="source">Visualization</span></div>
+<div class="skill" data-group="bio"><b>bio-expression-matrix-sparse-handling</b><p>以稀疏矩陣方式處理大型基因表現資料，降低記憶體使用量。</p><span class="source">Transcriptomics</span></div>
+<div class="skill" data-group="bio"><b>bio-expression-matrix-normalization</b><p>正規化及轉換 RNA-seq count matrix，供視覺化、分群及差異分析使用。</p><span class="source">Transcriptomics</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-cell-communication</b><p>使用 CellChat、NicheNet、LIANA 推估細胞間 ligand-receptor 訊號互動。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-single-cell-multimodal-integration</b><p>整合 CITE-seq、Multiome 或 spatial 等多模態單細胞資料。</p><span class="source">Single-cell analysis</span></div>
+<div class="skill" data-group="bio"><b>bio-gene-regulatory-networks-scenic-regulons</b><p>使用 pySCENIC 推估單細胞 RNA-seq 的基因調控網絡與轉錄因子 regulons。</p><span class="source">Single-cell analysis</span></div>
+
+<div class="skill" data-group="eng"><b>ask-matt</b><p>技能路由工具：協助判斷目前工程任務適合使用哪個流程或技能。</p><span class="source">Matt Pocock · User-invoked</span></div>
+<div class="skill" data-group="eng"><b>grill-with-docs</b><p>透過提問釐清專案領域知識，並整理文件與架構決策。</p><span class="source">Matt Pocock · User-invoked</span></div>
+<div class="skill" data-group="eng"><b>triage</b><p>依照定義好的狀態流程整理及分類待處理問題。</p><span class="source">Matt Pocock · User-invoked</span></div>
+<div class="skill" data-group="eng"><b>improve-codebase-architecture</b><p>檢視程式碼架構，找出可改善的設計與重構方向。</p><span class="source">Matt Pocock · User-invoked</span></div>
+<div class="skill" data-group="eng"><b>setup-matt-pocock-skills</b><p>設定專案以使用 Matt Pocock 工程技能，包括 issue tracker 等專案慣例。</p><span class="source">Matt Pocock · User-invoked</span></div>
+<div class="skill" data-group="eng"><b>code-review</b><p>檢查程式碼變更、專案規範及潛在問題。</p><span class="source">Matt Pocock · Engineering</span></div>
+<div class="skill" data-group="eng"><b>tdd</b><p>以測試驅動開發方式，先建立測試再逐步實作功能。</p><span class="source">Matt Pocock · Engineering</span></div>
+<div class="skill" data-group="eng"><b>diagnosing-bugs</b><p>以系統化方式定位、重現及診斷程式錯誤。</p><span class="source">Matt Pocock · Engineering</span></div>
+</div>
+</section>
+
+<section>
+<div class="sectionhead"><h2>PBMC 1K v3 分析流程</h2><span class="count">由原始資料到細胞註解</span></div>
+<div class="steps">
+<div class="step"><div class="num">1</div><b>FASTQ</b><small>確認樣本、R1/R2 檔案與資料品質</small></div>
+<div class="step"><div class="num">2</div><b>Cell Ranger</b><small>比對、Barcode/UMI 計數、產生矩陣</small></div>
+<div class="step"><div class="num">3</div><b>QC / Normalization</b><small>品質篩選、正規化、稀疏矩陣</small></div>
+<div class="step"><div class="num">4</div><b>PCA / UMAP</b><small>降維、鄰近圖與細胞分群</small></div>
+<div class="step"><div class="num">5</div><b>Annotation</b><small>Marker genes、細胞類型註解</small></div>
+</div>
+</section>
+<div class="note"><b>重要區別：</b>本頁列出的是從兩個公開 Repository 整理的技能名稱與用途，作為展示目錄；尚未將 SKILL.md 安裝或載入任何 AI Agent。這個網頁本身也不會執行 Cell Ranger 或單細胞運算。</div>
+<div class="foot">資料來源：<a href="https://github.com/mattpocock/skills" target="_blank">mattpocock/skills</a> · <a href="https://github.com/BioTender-max/awesome-bio-agent-skills" target="_blank">BioTender/awesome-bio-agent-skills</a>。技能數量與內容可能隨上游 Repository 更新。</div>
+</main>
+<script>
+function filterSkills(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const g=document.getElementById('group').value;
+ document.querySelectorAll('.skill').forEach(el=>{
+  const okq=el.innerText.toLowerCase().includes(q);
+  const okg=g==='all'||el.dataset.group===g;
+  el.style.display=okq&&okg?'block':'none';
+ });
+}
+</script></body></html>
