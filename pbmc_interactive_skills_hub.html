@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBMC Interactive Skills Hub</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182230;--muted:#667085;--line:#e4e9f1;--blue:#3157d5;--blue2:#eaf0ff;--teal:#087f70;--purple:#6941c6;--amber:#a15c07}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1180px;margin:auto;padding:24px 18px 55px}.hero{background:linear-gradient(120deg,#14264b,#3157d5);color:white;border-radius:20px;padding:28px}.eyebrow{font-size:11px;letter-spacing:.15em;opacity:.8}.hero h1{font-size:clamp(27px,4vw,40px);margin:7px 0}.hero p{max-width:800px;color:#e5eaff;margin:0}.herofoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{font-size:12px;padding:5px 10px;border:1px solid #ffffff75;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:25px;display:block}.stat span{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tab{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink)}.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 12px;font:inherit}.toolbar input{flex:1;min-width:210px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.skill{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;flex-direction:column;min-height:160px}.skill h3{font-size:15px;margin:0 0 6px;overflow-wrap:anywhere}.skill p{font-size:13px;color:var(--muted);margin:0 0 12px}.skillfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.chip{font-size:11px;background:var(--blue2);color:#2849b8;border-radius:6px;padding:3px 7px}.chip.teal{background:#e8f6f3;color:var(--teal)}.smallbtn{border:0;background:transparent;color:var(--blue);cursor:pointer;font-weight:650;font-size:12px}
+.workflow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wf{border:1px solid var(--line);background:white;border-radius:13px;padding:14px;text-align:left;cursor:pointer}.wf.active{border:2px solid var(--blue);background:#f5f7ff}.wf .n{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-weight:700;margin-bottom:7px}.wf b{display:block}.wf small{color:var(--muted)}
+.detail{margin-top:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.detail h3{margin:0 0 7px}.detail ul{padding-left:20px}.detail li{margin:4px 0}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.linkbtn{display:inline-block;padding:9px 12px;border-radius:9px;background:var(--blue2);color:#2346b3;text-decoration:none;font-weight:650;font-size:13px}.linkbtn.secondary{background:#e8f6f3;color:var(--teal)}
+.callout{background:#fff8e8;border-left:4px solid #d69e2e;border-radius:8px;padding:13px 15px;color:#674b12;margin-top:17px;font-size:13px}
+.sourcegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.sourcebox{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.sourcebox h3{margin:0 0 5px}.sourcebox p{color:var(--muted);font-size:13px}.sourcebox a{color:var(--blue);font-weight:650;text-decoration:none}
+.empty{padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+footer{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.cards,.sourcegrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:12px}.stat strong{font-size:20px}}
+</style></head>
+<body><main class="shell">
+<header class="hero">
+<div class="eyebrow">PBMC 1K v3 · SINGLE-CELL RNA-SEQ</div>
+<h1>Interactive AI Skills Hub</h1>
+<p>互動式技能目錄與 PBMC 分析流程導覽。可搜尋技能、依來源篩選、點選分析階段查看工作內容與對應技能。</p>
+<div class="herofoot"><span class="pill">Skill catalogue</span><span class="pill">Workflow explorer</span><span class="pill">Repository references</span></div>
+</header>
+<div class="stats">
+<div class="stat"><strong>144</strong><span>BioTender 單細胞分類項目（README 標示）</span></div>
+<div class="stat"><strong>2</strong><span>主要技能來源</span></div>
+<div class="stat"><strong>5</strong><span>PBMC 分析階段</span></div>
+</div>
+
+<nav class="tabs">
+<button class="tab active" data-view="library">技能資料庫</button>
+<button class="tab" data-view="workflow">PBMC 工作流程</button>
+<button class="tab" data-view="sources">來源與使用說明</button>
+</nav>
+
+<section id="library" class="view active">
+<h2>技能資料庫</h2>
+<p style="color:var(--muted);margin-top:-5px">以下包含 BioTender 目錄所涵蓋的單細胞分析主題，以及 Matt Pocock README 列出的實際技能名稱。BioTender 卡片是流程導覽分類，不代表逐一列出原始 SKILL.md 的資料夾名稱。點選「查看用途」了解使用時機。</p>
+<div class="toolbar">
+<input id="q" placeholder="搜尋技能名稱、分析方法或用途…" oninput="renderSkills()">
+<select id="source" onchange="renderSkills()"><option value="all">所有來源</option><option value="bio">BioTender</option><option value="matt">Matt Pocock</option></select>
+<select id="topic" onchange="renderSkills()"><option value="all">所有主題</option><option value="input">資料讀取與品質</option><option value="analysis">降維與分群</option><option value="annotation">細胞註解</option><option value="integration">整合與進階分析</option><option value="engineering">工程開發</option></select>
+</div>
+<div id="cards" class="cards"></div>
+</section>
+
+<section id="workflow" class="view">
+<h2>PBMC 1K v3 分析流程</h2>
+<p style="color:var(--muted);margin-top:-5px">點選任一階段，下方會顯示該階段的工作內容、輸入與輸出，以及可參考的技能。</p>
+<div id="workflowButtons" class="workflow"></div>
+<div id="workflowDetail" class="detail" aria-live="polite"></div>
+</section>
+
+<section id="sources" class="view">
+<h2>技能來源與使用方式</h2>
+<div class="sourcegrid">
+<article class="sourcebox"><h3>BioTender · Awesome Bio Agent Skills</h3><p>生物醫學技能目錄。其 README 將 Single-Cell Analysis 列為 144 項技能，涵蓋 preprocessing、clustering、cell type annotation、trajectory inference、cell communication 及 multimodal integration。</p><a href="https://github.com/BioTender-max/awesome-bio-agent-skills" target="_blank" rel="noopener">開啟 BioTender Repository ↗</a></article>
+<article class="sourcebox"><h3>Matt Pocock · Skills</h3><p>工程與工作流程技能來源，可作為需求釐清、規格拆解、測試、除錯及程式碼審查等開發流程參考。</p><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">開啟 Matt Pocock Repository ↗</a></article>
+</div>
+<div class="callout"><b>重要：</b>本網站是互動式目錄與流程教學，不會安裝 SKILL.md 至 AI Agent，也不會執行 Cell Ranger。BioTender 技能需由相容的 Agent 載入；Cell Ranger 需要獨立的運算環境。此頁的技能卡片是依上游目錄分類及代表性工作用途整理，完整技能名稱與內容請以原始 Repository 為準。</div>
+</section>
+<footer>PBMC Interactive Skills Hub · Educational project · 上游技能內容及數量可能更新，請以來源 Repository 為準。</footer>
+</main>
+<script>
+const skills=[
+{id:"bio-read-qc-quality-filtering",src:"bio",topic:"input",title:"Read QC & Quality Filtering",desc:"依序列品質、長度與 N 含量評估及篩選 reads。適用於需要額外檢查原始讀序品質的流程。",use:"確認原始 reads 品質；注意 10x Chromium 的標準 Cell Ranger 流程已有其專屬處理步驟，不應未經評估就額外裁切。"},
+{id:"bio-single-cell-data-io",src:"bio",topic:"input",title:"Single-cell Data I/O",desc:"讀取與整理單細胞資料物件，銜接 10x Genomics matrix、Seurat 或 AnnData/Scanpy。",use:"Cell Ranger 輸出矩陣後，將資料載入下游分析工具並確認 feature、barcode 與矩陣維度。"},
+{id:"bio-single-cell-quality-control",src:"bio",topic:"input",title:"Single-cell Quality Control",desc:"檢查每細胞基因數、UMI 數、粒線體比例及低品質細胞。",use:"以 QC 指標檢視樣本分布，依資料特性設定篩選條件，並保留篩選前後統計。"},
+{id:"bio-expression-matrix-sparse-handling",src:"bio",topic:"input",title:"Sparse Expression Matrix",desc:"以稀疏矩陣方式儲存及處理高維基因表現資料，降低記憶體需求。",use:"讀取大型 gene-by-cell matrix 時，避免不必要地轉成 dense matrix。"},
+{id:"bio-expression-matrix-normalization",src:"bio",topic:"analysis",title:"Expression Matrix Normalization",desc:"對基因表現 count matrix 進行正規化與轉換，供後續比較及視覺化使用。",use:"完成 QC 後選擇適合的正規化方法，並記錄參數與分析工具版本。"},
+{id:"bio-single-cell-dimensionality-reduction",src:"bio",topic:"analysis",title:"Dimensionality Reduction",desc:"使用 PCA 等方法降低資料維度，並為鄰近圖、分群及 UMAP 視覺化建立基礎。",use:"選取高變異基因、尺度化並執行 PCA，檢查主要變異來源。"},
+{id:"bio-single-cell-clustering",src:"bio",topic:"analysis",title:"Single-cell Clustering",desc:"建立細胞鄰近圖並執行社群偵測，辨識具有相似表現型的細胞群。",use:"在 PCA 空間建立 KNN graph，再使用 Leiden/Louvain 等方法分群；比較不同解析度。"},
+{id:"bio-data-visualization-dimensionality-reduction-plots",src:"bio",topic:"analysis",title:"UMAP / t-SNE Visualization",desc:"將高維單細胞資料投影到二維或三維空間，呈現細胞間的相對結構。",use:"以 UMAP 顯示分群、樣本來源或標記基因表現；不可將圖上距離直接視為完整生物學距離。"},
+{id:"bio-single-cell-marker-gene-analysis",src:"bio",topic:"annotation",title:"Marker Gene Analysis",desc:"辨識不同細胞群的代表性基因，支援細胞類型判讀。",use:"比較 clusters 的差異表現基因，搭配文獻與已知 marker panel 進行判讀。"},
+{id:"bio-single-cell-cell-type-annotation",src:"bio",topic:"annotation",title:"Cell Type Annotation",desc:"結合 marker genes 或參考資料庫，為細胞群指派可能的細胞類型。",use:"將 cluster marker 與 PBMC 常見免疫細胞標記比對，保留不確定或混合群的註記。"},
+{id:"bio-single-cell-doublet-detection",src:"bio",topic:"input",title:"Doublet Detection",desc:"偵測可能由兩個或多個細胞共同形成的 barcode，降低錯誤分群影響。",use:"在 QC 階段評估 doublet，搭配樣本 loading 與演算法結果判讀。"},
+{id:"bio-single-cell-batch-integration",src:"bio",topic:"integration",title:"Batch Integration",desc:"整合不同樣本或批次的單細胞資料，降低技術性批次效應。",use:"只有在存在多樣本或批次效應時才需要；避免過度校正真實生物差異。"},
+{id:"bio-single-cell-trajectory-inference",src:"bio",topic:"integration",title:"Trajectory Inference",desc:"推估細胞狀態連續變化或分化路徑，常用於具有生物學連續性的資料。",use:"PBMC 基本分群不一定需要；只有研究問題涉及細胞狀態轉換時才加入。"},
+{id:"bio-single-cell-cell-communication",src:"bio",topic:"integration",title:"Cell-cell Communication",desc:"根據 ligand-receptor 資訊推估細胞群之間可能的訊號互動。",use:"完成細胞註解後，依研究假說使用 CellChat、LIANA 等工具探索訊號關係。"},
+{id:"grilling",src:"matt",topic:"engineering",title:"grilling" ,desc:"以聚焦提問釐清需求、假設與尚未決定的設計問題。",use:"開始開發互動平台前，確認使用者角色、必要頁面、資料來源與驗收條件。"},
+{id:"to-spec",src:"matt",topic:"engineering",title:"to-spec" ,desc:"將討論內容整理成可執行的規格，明確定義範圍與預期結果。",use:"將技能目錄需求拆成頁面、搜尋、篩選、工作流程互動及資料來源等規格。"},
+{id:"tdd",src:"matt",topic:"engineering",title:"tdd" ,desc:"以測試先行的方式開發功能，透過測試回饋逐步完成實作。",use:"為搜尋、篩選、分頁切換及流程步驟選取建立可驗證的測試案例。"},
+{id:"diagnosing-bugs",src:"matt",topic:"engineering",title:"diagnosing-bugs" ,desc:"以可重現的步驟與證據定位錯誤，避免未經驗證就修改程式。",use:"處理網頁互動失效、GitHub Pages 路徑錯誤或瀏覽器載入問題。"},
+{id:"code-review",src:"matt",topic:"engineering",title:"code-review" ,desc:"檢查程式碼變更是否符合需求、維護性與品質標準。",use:"檢查新增互動功能、無障礙標籤、行動裝置版面及外部連結。"}
+];
+const stages=[
+{title:"FASTQ 資料準備",short:"樣本與讀序檔案",input:"10x Chromium FASTQ 檔案及樣本資訊。",tasks:["確認樣本名稱與 R1/R2 檔案配對。","檢查檔案完整性、檔名及資料夾結構。","確認參考基因組與實驗化學版本。"],output:"可供 Cell Ranger 使用的 FASTQ 輸入資料。",skills:["bio-read-qc-quality-filtering","bio-single-cell-data-io"]},
+{title:"Cell Ranger Count",short:"比對與 UMI 計數",input:"FASTQ、GRCh38 參考資料及樣本設定。",tasks:["執行 Cell Ranger count。","進行 barcode/UMI 處理與參考基因組比對。","產生 filtered feature-barcode matrix 與 web summary。"],output:"基因表現矩陣、QC summary 及其他 Cell Ranger 輸出。",skills:["bio-single-cell-data-io"]},
+{title:"QC 與正規化",short:"品質篩選與轉換",input:"Cell Ranger filtered matrix。",tasks:["檢查每細胞基因數、UMI 與 mitochondrial fraction。","評估低品質細胞及 doublets。","依資料特性執行 normalization。"],output:"通過品質檢查、可供下游分析的單細胞物件。",skills:["bio-single-cell-quality-control","bio-single-cell-doublet-detection","bio-expression-matrix-normalization"]},
+{title:"PCA、UMAP 與分群",short:"降維與群集辨識",input:"QC 後且已正規化的單細胞資料。",tasks:["選取高變異基因並執行 PCA。","建立鄰近圖並執行 clustering。","以 UMAP 視覺化群集結構。"],output:"細胞群標籤、PCA/UMAP 圖及群集摘要。",skills:["bio-single-cell-dimensionality-reduction","bio-single-cell-clustering","bio-data-visualization-dimensionality-reduction-plots"]},
+{title:"Marker 與細胞註解",short:"辨識 PBMC 細胞類型",input:"分群結果與各群差異表現基因。",tasks:["找出各群 marker genes。","與 PBMC 免疫細胞 marker 及參考資料比對。","標註 T cell、B cell、NK cell、Monocyte 等可能類型並記錄不確定性。"],output:"細胞類型註解、marker 表格及最終視覺化。",skills:["bio-single-cell-marker-gene-analysis","bio-single-cell-cell-type-annotation"]}
+];
+function renderSkills(){
+ const q=document.getElementById('q').value.toLowerCase(),src=document.getElementById('source').value,topic=document.getElementById('topic').value;
+ const rows=skills.filter(s=>(src==='all'||s.src===src)&&(topic==='all'||s.topic===topic)&&(s.title+' '+s.id+' '+s.desc+' '+s.use).toLowerCase().includes(q));
+ const root=document.getElementById('cards');
+ root.innerHTML=rows.length?rows.map(s=>`<article class="skill"><h3>${s.title}</h3><p>${s.desc}</p><div class="skillfoot"><span class="chip ${s.src==='bio'?'teal':''}">${s.src==='bio'?'BioTender':'Matt Pocock'}</span><button class="smallbtn" onclick="showSkill('${s.id}')">查看用途 ↗</button></div></article>`).join(''):'<div class="empty">沒有符合條件的技能，請調整搜尋文字或篩選條件。</div>';
+}
+function showSkill(id){
+ const s=skills.find(x=>x.id===id);document.getElementById('workflow').classList.remove('active');
+ alert(s.title+'\n\n技能識別名稱：'+s.id+'\n\n用途：'+s.use+'\n\n來源：'+(s.src==='bio'?'BioTender':'Matt Pocock')+'\n\n請至來源 Repository 查閱原始 SKILL.md。');
+}
+function renderWorkflow(){
+ document.getElementById('workflowButtons').innerHTML=stages.map((s,i)=>`<button class="wf ${i===0?'active':''}" onclick="selectStage(${i})"><span class="n">${i+1}</span><b>${s.title}</b><small>${s.short}</small></button>`).join('');
+ selectStage(0);
+}
+function selectStage(i){
+ document.querySelectorAll('.wf').forEach((b,j)=>b.classList.toggle('active',j===i));
+ const s=stages[i], names=s.skills.map(id=>skills.find(x=>x.id===id)?.title||id);
+ document.getElementById('workflowDetail').innerHTML=`<h3>${i+1}. ${s.title}</h3><p><b>輸入：</b>${s.input}</p><b>主要工作</b><ul>${s.tasks.map(t=>`<li>${t}</li>`).join('')}</ul><p><b>預期輸出：</b>${s.output}</p><b>對應技能</b><p>${names.map(n=>`<span class="chip teal">${n}</span>`).join(' ')}</p>`;
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));
+}));
+renderSkills();renderWorkflow();
+</script></body></html>
